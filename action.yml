@@ -7,7 +7,7 @@ branding:
 
 inputs:
   whatToRandomize:
-    description: "What values you want to randomize. Use 1 to randomize, and 0 to leave that value. Eg: y y n n n"
+    description: "Five y/n values for minute, hour, day of month, month, and day of week. Example: y y n n n"
     required: true
 
   whichCron:
@@ -16,10 +16,9 @@ inputs:
     default: "0"
 
   file:
-    description: "File that will be modified"
+    description: "Relative path to a YAML file inside GITHUB_WORKSPACE. Defaults to the current workflow."
     required: false
-    default: ${{ github.WORKFLOW_REF }}
 
 runs:
   using: node24
-  main: ./dist/index.js
+  main: dist/index.js
