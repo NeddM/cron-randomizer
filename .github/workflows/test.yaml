@@ -2,22 +2,25 @@ name: Testing action
 
 on:
   workflow_dispatch:
-  # push:
-  # schedule:
-    # - cron: "0 0 * * *"
+  schedule:
+    - cron: "0 0 * * 0"
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Test action
         uses: ./
         with:
           whichCron: 0
           whatToRandomize: "y y n n n"
+          file: .github/workflows/test.yaml
 
       - name: Cat workflow
         run: |
